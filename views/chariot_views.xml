@@ -1,0 +1,164 @@
+<odoo>
+    <!-- FORMULAIRE -->
+    <record id="view_chariot_form" model="ir.ui.view">
+        <field name="name">ms.chariot.form</field>
+        <field name="model">ms.chariot</field>
+        <field name="arch" type="xml">
+            <form string="Chariot">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du chariot"/></h1>
+                        <h3><field name="modele" placeholder="Modèle"/></h3>
+                    </div>
+                    <group>
+                        <group string="Informations">
+                            <field name="reference"/>
+                            <field name="marque"/>
+                            <field name="type_chariot"/>
+                            <field name="etat"/>
+                            <field name="disponibilite"/>
+                            <field name="annee"/>
+                            <field name="prix"/>
+                        </group>
+                        <group string="Caractéristiques techniques">
+                            <field name="mat"/>
+                            <field name="capacite"/>
+                            <field name="hauteur_levee"/>
+                            <field name="hauteur_mat"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Devis">
+                            <field name="devis_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="client_id"/>
+                                    <field name="date_demande"/>
+                                    <field name="statut"/>
+                                    <field name="montant"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Locations">
+                            <field name="location_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="client_id"/>
+                                    <field name="date_debut"/>
+                                    <field name="date_fin"/>
+                                    <field name="montant_total"/>
+                                    <field name="statut"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="SAV">
+                            <field name="sav_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="client_id"/>
+                                    <field name="date_intervention"/>
+                                    <field name="type_intervention"/>
+                                    <field name="statut"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- LISTE -->
+    <record id="view_chariot_tree" model="ir.ui.view">
+        <field name="name">ms.chariot.tree</field>
+        <field name="model">ms.chariot</field>
+        <field name="arch" type="xml">
+            <tree string="Chariots"
+                  decoration-success="disponibilite == 'disponible'"
+                  decoration-danger="disponibilite == 'vendu'"
+                  decoration-warning="disponibilite == 'loue'">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="marque"/>
+                <field name="type_chariot"/>
+                <field name="modele"/>
+                <field name="etat"/>
+                <field name="capacite"/>
+                <field name="prix"/>
+                <field name="disponibilite"/>
+                <field name="nb_devis"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- KANBAN -->
+    <record id="view_chariot_kanban" model="ir.ui.view">
+        <field name="name">ms.chariot.kanban</field>
+        <field name="model">ms.chariot</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="marque"/>
+                <field name="modele"/>
+                <field name="disponibilite"/>
+                <field name="prix"/>
+                <field name="image"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('ms.chariot', 'image', record.id.raw_value)"
+                                     alt="Photo"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <p><field name="marque"/> - <field name="modele"/></p>
+                                <p>Prix : <field name="prix"/> DH</p>
+                                <span t-attf-class="badge #{record.disponibilite.raw_value == 'disponible' and 'bg-success' or 'bg-danger'}">
+                                    <field name="disponibilite"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- RECHERCHE -->
+    <record id="view_chariot_search" model="ir.ui.view">
+        <field name="name">ms.chariot.search</field>
+        <field name="model">ms.chariot</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="marque"/>
+                <filter name="disponible" string="Disponible"
+                        domain="[('disponibilite','=','disponible')]"/>
+                <filter name="occasion" string="Occasion"
+                        domain="[('etat','=','occasion')]"/>
+                <filter name="neuf" string="Neuf"
+                        domain="[('etat','=','neuf')]"/>
+                <group expand="0" string="Grouper par">
+                    <filter name="group_marque" string="Marque"
+                            context="{'group_by': 'marque'}"/>
+                    <filter name="group_type" string="Type"
+                            context="{'group_by': 'type_chariot'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_chariot" model="ir.actions.act_window">
+        <field name="name">Parc Chariots</field>
+        <field name="res_model">ms.chariot</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="search_view_id" ref="view_chariot_search"/>
+    </record>
+</odoo>

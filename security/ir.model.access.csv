@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_chariot,access.chariot,model_ms_chariot,,1,1,1,1
+access_client,access.client,model_ms_client,,1,1,1,1
+access_devis,access.devis,model_ms_devis,,1,1,1,1
+access_location,access.location,model_ms_location,,1,1,1,1
+access_sav,access.sav,model_ms_sav,,1,1,1,1

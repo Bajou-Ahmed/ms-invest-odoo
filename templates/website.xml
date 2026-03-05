@@ -1,0 +1,551 @@
+<odoo>
+
+<!-- ═══ NAVBAR PERSONNALISÉE ═══ -->
+<template id="custom_layout" inherit_id="website.layout">
+    <xpath expr="//header" position="replace">
+        <header style="background-color: #1d3557;">
+            <nav class="navbar navbar-expand-lg" style="background-color: #1d3557 !important; padding: 10px 0;">
+                <div class="container">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="/">
+                        <span style="color: white; font-size: 1.5rem; font-weight: bold;">
+                            <span style="color: #e63946;">MS</span> Invest
+                        </span>
+                    </a>
+
+                    <!-- Toggle mobile -->
+                    <button class="navbar-toggler" type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarMS">
+                        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+                    </button>
+
+                    <!-- Menus -->
+                    <div class="collapse navbar-collapse" id="navbarMS">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/"
+                                   style="color: white; font-weight: 500; margin: 0 10px;">
+                                    Accueil
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/catalogue"
+                                   style="color: white; font-weight: 500; margin: 0 10px;">
+                                    Catalogue
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#"
+                                   style="color: white; font-weight: 500; margin: 0 10px;"
+                                   data-bs-toggle="dropdown">
+                                    Chariots
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="/catalogue?etat=neuf">
+                                            Neufs STILL
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="/catalogue?etat=occasion">
+                                            Occasion Linde/Still
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/location"
+                                   style="color: white; font-weight: 500; margin: 0 10px;">
+                                    Location
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/sav"
+                                   style="color: white; font-weight: 500; margin: 0 10px;">
+                                    SAV
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/contact"
+                                   style="color: white; font-weight: 500; margin: 0 10px;">
+                                    Contact
+                                </a>
+                            </li>
+                        </ul>
+
+                        <!-- Bouton devis -->
+                        <a href="/contact" class="btn"
+                           style="background-color: #e63946; color: white;
+                                  border-radius: 25px; padding: 8px 25px;
+                                  font-weight: bold;">
+                            Demander un devis
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    </xpath>
+    <xpath expr="//footer" position="replace">
+        <footer class="ms-footer">
+            <div class="container">
+                <div class="row pt-4 pb-3">
+
+                    <!-- Colonne 1 : Logo + description -->
+                    <div class="col-md-4 mb-4">
+                        <h5><span style="color:#e63946;">MS</span> Invest</h5>
+                        <p style="color:#adb5bd; font-size:0.9rem;">
+                            Distributeur officiel STILL au Maroc.
+                            Spécialiste des chariots élévateurs neufs et d'occasion
+                            Linde et Still depuis plus de 15 ans.
+                        </p>
+                        <div class="mt-3">
+                            <a href="https://www.facebook.com/STILLMORROCCO"
+                               target="_blank"
+                               style="color:#adb5bd; margin-right:15px; font-size:1.3rem;">
+                                Facebook
+                            </a>
+                            <a href="https://www.linkedin.com/company/ms-invest-still-maroc"
+                               target="_blank"
+                               style="color:#adb5bd; margin-right:15px; font-size:1.3rem;">
+                                LinkedIn
+                            </a>
+                            <a href="https://www.youtube.com/channel/UCRYLmOkumGuAX_uRvaselcQ"
+                               target="_blank"
+                               style="color:#adb5bd; font-size:1.3rem;">
+                                YouTube
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Colonne 2 : Liens rapides -->
+                    <div class="col-md-2 mb-4">
+                        <h5>Liens rapides</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="/">Accueil</a></li>
+                            <li><a href="/catalogue">Catalogue</a></li>
+                            <li><a href="/catalogue?etat=neuf">Neufs STILL</a></li>
+                            <li><a href="/catalogue?etat=occasion">Occasion</a></li>
+                            <li><a href="/location">Location</a></li>
+                            <li><a href="/sav">SAV</a></li>
+                            <li><a href="/contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Colonne 3 : Services -->
+                    <div class="col-md-3 mb-4">
+                        <h5>Nos Services</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="/catalogue?etat=neuf">Chariots neufs STILL</a></li>
+                            <li><a href="/catalogue?etat=occasion">Chariots d'occasion</a></li>
+                            <li><a href="/location">Location chariots</a></li>
+                            <li><a href="/location">Location nacelles</a></li>
+                            <li><a href="/sav">Entretien mensuel</a></li>
+                            <li><a href="/sav">Intervention rapide</a></li>
+                            <li><a href="/sav">Pieces de rechange</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Colonne 4 : Contact -->
+                    <div class="col-md-3 mb-4">
+                        <h5>Contact</h5>
+                        <ul class="list-unstyled" style="color:#adb5bd;">
+                            <li class="mb-2">
+                                📍 55, Lot Soufiane, Sidi Maarouf, Casablanca
+                            </li>
+                            <li class="mb-2">
+                                📞 <a href="tel:0522011011">0522 011 011</a>
+                            </li>
+                            <li class="mb-2">
+                                📱 <a href="tel:0663233573">0663 233 573</a>
+                            </li>
+                            <li class="mb-2">
+                                ✉️ <a href="mailto:Msinvest@stillmaroc.com">Msinvest@stillmaroc.com</a>
+                            </li>
+                        </ul>
+                        <a href="/contact" class="btn mt-2"
+                           style="background-color:#e63946; color:white;
+                                  border-radius:25px; padding:8px 20px;">
+                            Demander un devis
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Ligne séparatrice -->
+                <hr style="border-color: #2d4a6b;"/>
+
+                <!-- Copyright -->
+                <div class="row pb-3">
+                    <div class="col-md-6" style="color:#6c757d; font-size:0.85rem;">
+                        © 2026 MS Invest — Tous droits réservés
+                    </div>
+                    <div class="col-md-6 text-end" style="color:#6c757d; font-size:0.85rem;">
+                        Distributeur officiel STILL Maroc
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </xpath>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE ACCUEIL
+═══════════════════════════════════════════ -->
+<template id="template_accueil" name="Accueil MS Invest">
+    <t t-call="website.layout">
+        <div class="ms-hero">
+            <div class="container">
+                <h1>MS Invest</h1>
+                <p>Distributeur officiel STILL au Maroc</p>
+                <a href="/catalogue" class="btn btn-ms-primary btn-lg me-3">Voir le catalogue</a>
+                <a href="/contact" class="btn btn-outline-light btn-lg">Demander un devis</a>
+            </div>
+        </div>
+        <div class="stats-section">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3 stat-item"><h2>500+</h2><p>Chariots vendus</p></div>
+                    <div class="col-md-3 stat-item"><h2>200+</h2><p>Clients satisfaits</p></div>
+                    <div class="col-md-3 stat-item"><h2>15+</h2><p>Annees experience</p></div>
+                    <div class="col-md-3 stat-item"><h2>24h</h2><p>Intervention rapide</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="container mt-5">
+            <h2 class="text-center mb-4">Chariots Neufs STILL</h2>
+            <div class="row">
+                <t t-foreach="chariots_neufs" t-as="chariot">
+                    <div class="col-md-4 mb-4">
+                        <div class="chariot-card card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><t t-esc="chariot.name"/></h5>
+                                <p><strong>Marque :</strong> <t t-esc="chariot.marque"/></p>
+                                <p><strong>Capacite :</strong> <t t-esc="chariot.capacite"/> kg</p>
+                                <p><strong>Prix :</strong> <t t-esc="chariot.prix"/> DH</p>
+                            </div>
+                            <div class="card-footer">
+                                <a t-attf-href="/catalogue/#{chariot.id}" class="btn btn-ms-primary w-100">Voir details</a>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-if="not chariots_neufs">
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">Aucun chariot neuf disponible.</div>
+                    </div>
+                </t>
+            </div>
+            <div class="text-center mt-3">
+                <a href="/catalogue?etat=neuf" class="btn btn-ms-dark">Voir tous les chariots neufs</a>
+            </div>
+        </div>
+        <div class="container mt-5">
+            <h2 class="text-center mb-4">Chariots d'Occasion</h2>
+            <div class="row">
+                <t t-foreach="chariots_occasion" t-as="chariot">
+                    <div class="col-md-4 mb-4">
+                        <div class="chariot-card card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><t t-esc="chariot.name"/></h5>
+                                <p><strong>Marque :</strong> <t t-esc="chariot.marque"/></p>
+                                <p><strong>Modele :</strong> <t t-esc="chariot.modele"/></p>
+                                <p><strong>Capacite :</strong> <t t-esc="chariot.capacite"/> kg</p>
+                            </div>
+                            <div class="card-footer">
+                                <a t-attf-href="/catalogue/#{chariot.id}" class="btn btn-ms-primary w-100">Voir details</a>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <div class="text-center mt-3">
+                <a href="/catalogue?etat=occasion" class="btn btn-ms-dark">Voir tous les chariots d'occasion</a>
+            </div>
+        </div>
+        <div class="container mt-5 mb-5">
+            <h2 class="text-center mb-4">Nos Services</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="service-box">
+                        <div class="icon">🏗️</div>
+                        <h5>Vente Neuf</h5>
+                        <p>Distributeur officiel STILL au Maroc</p>
+                        <a href="/catalogue?etat=neuf" class="btn btn-ms-primary">Voir</a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="service-box">
+                        <div class="icon">♻️</div>
+                        <h5>Occasion</h5>
+                        <p>Chariots Linde et Still renoves avec garantie</p>
+                        <a href="/catalogue?etat=occasion" class="btn btn-ms-primary">Voir</a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="service-box">
+                        <div class="icon">📋</div>
+                        <h5>Location</h5>
+                        <p>Location courte et longue duree</p>
+                        <a href="/location" class="btn btn-ms-primary">Voir</a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="service-box">
+                        <div class="icon">🔧</div>
+                        <h5>SAV</h5>
+                        <p>Entretien, reparation et pieces de rechange</p>
+                        <a href="/sav" class="btn btn-ms-primary">Voir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE CATALOGUE
+═══════════════════════════════════════════ -->
+<template id="template_catalogue" name="Catalogue MS Invest">
+    <t t-call="website.layout">
+        <div class="container mt-5">
+            <h1 class="mb-4">Catalogue Chariots</h1>
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <a href="/catalogue" class="btn btn-outline-secondary me-2">Tous</a>
+                    <a href="/catalogue?etat=neuf" class="btn btn-outline-primary me-2">Neufs</a>
+                    <a href="/catalogue?etat=occasion" class="btn btn-outline-success me-2">Occasion</a>
+                    <a href="/catalogue?marque=linde" class="btn btn-outline-dark me-2">Linde</a>
+                    <a href="/catalogue?marque=still" class="btn btn-outline-danger me-2">Still</a>
+                </div>
+            </div>
+            <div class="row">
+                <t t-foreach="chariots" t-as="chariot">
+                    <div class="col-md-4 mb-4">
+                        <div class="chariot-card card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title"><t t-esc="chariot.name"/></h5>
+                                <table class="table table-sm mt-2">
+                                    <tr><td><strong>Marque</strong></td><td><t t-esc="chariot.marque"/></td></tr>
+                                    <tr><td><strong>Modele</strong></td><td><t t-esc="chariot.modele or 'N/A'"/></td></tr>
+                                    <tr><td><strong>Type</strong></td><td><t t-esc="chariot.type_chariot"/></td></tr>
+                                    <tr><td><strong>Capacite</strong></td><td><t t-esc="chariot.capacite"/> kg</td></tr>
+                                    <tr><td><strong>Hauteur</strong></td><td><t t-esc="chariot.hauteur_levee"/> mm</td></tr>
+                                </table>
+                            </div>
+                            <div class="card-footer d-flex gap-2">
+                                <a t-attf-href="/catalogue/#{chariot.id}" class="btn btn-ms-primary flex-fill">Details</a>
+                                <a href="/contact" class="btn btn-ms-dark flex-fill">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-if="not chariots">
+                    <div class="col-12">
+                        <div class="alert alert-warning text-center">Aucun chariot trouve.</div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE DETAIL CHARIOT
+═══════════════════════════════════════════ -->
+<template id="template_detail_chariot" name="Detail Chariot">
+    <t t-call="website.layout">
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-5">
+                    <img t-attf-src="/web/image/ms.chariot/#{chariot.id}/image"
+                         class="img-fluid rounded shadow"
+                         style="max-height:400px; width:100%; object-fit:cover;"/>
+                </div>
+                <div class="col-md-7">
+                    <h1><t t-esc="chariot.name"/></h1>
+                    <table class="table table-bordered mt-3">
+                        <tr><th>Reference</th><td><t t-esc="chariot.reference or 'N/A'"/></td></tr>
+                        <tr><th>Marque</th><td><t t-esc="chariot.marque"/></td></tr>
+                        <tr><th>Modele</th><td><t t-esc="chariot.modele or 'N/A'"/></td></tr>
+                        <tr><th>Type</th><td><t t-esc="chariot.type_chariot"/></td></tr>
+                        <tr><th>Mat</th><td><t t-esc="chariot.mat or 'N/A'"/></td></tr>
+                        <tr><th>Capacite de charge</th><td><t t-esc="chariot.capacite"/> kg</td></tr>
+                        <tr><th>Hauteur de levee</th><td><t t-esc="chariot.hauteur_levee"/> mm</td></tr>
+                        <tr><th>Hauteur mat baisse</th><td><t t-esc="chariot.hauteur_mat"/> mm</td></tr>
+                        <tr><th>Annee</th><td><t t-esc="chariot.annee or 'N/A'"/></td></tr>
+                        <tr t-if="chariot.prix"><th>Prix</th><td><strong><t t-esc="chariot.prix"/> DH</strong></td></tr>
+                    </table>
+                    <t t-if="chariot.description">
+                        <h5>Description</h5>
+                        <p><t t-esc="chariot.description"/></p>
+                    </t>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="/contact" class="btn btn-ms-primary btn-lg">Demander un devis</a>
+                        <a href="/catalogue" class="btn btn-ms-dark btn-lg">Retour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE LOCATION
+═══════════════════════════════════════════ -->
+<template id="template_location" name="Location MS Invest">
+    <t t-call="website.layout">
+        <div class="ms-hero">
+            <div class="container">
+                <h1>Location de Chariots</h1>
+                <p>Location courte et longue duree — Linde et Still</p>
+            </div>
+        </div>
+        <div class="container mt-5 mb-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>Pourquoi louer chez MS Invest ?</h3>
+                    <ul class="list-group mt-3">
+                        <li class="list-group-item">Chariots entretenus et garantis</li>
+                        <li class="list-group-item">Livraison sur site</li>
+                        <li class="list-group-item">SAV inclus pendant la location</li>
+                        <li class="list-group-item">Contrat flexible</li>
+                        <li class="list-group-item">Prix competitifs</li>
+                    </ul>
+                    <a href="/contact" class="btn btn-ms-primary btn-lg mt-4">Demander un devis location</a>
+                </div>
+                <div class="col-md-6">
+                    <h3>Chariots disponibles a la location</h3>
+                    <t t-foreach="chariots" t-as="chariot">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h6><t t-esc="chariot.name"/></h6>
+                                <p class="mb-1"><t t-esc="chariot.marque"/> — <t t-esc="chariot.type_chariot"/></p>
+                                <small>Capacite : <t t-esc="chariot.capacite"/> kg</small>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE SAV
+═══════════════════════════════════════════ -->
+<template id="template_sav" name="SAV MS Invest">
+    <t t-call="website.layout">
+        <div class="ms-hero">
+            <div class="container">
+                <h1>Service Apres-Vente</h1>
+                <p>Entretien, reparation et pieces de rechange</p>
+            </div>
+        </div>
+        <div class="container mt-5 mb-5">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="service-box">
+                        <div class="icon">🔩</div>
+                        <h5>Entretien Mensuel</h5>
+                        <p>Maintenance preventive pour garantir la durabilite de votre chariot</p>
+                        <a href="/contact" class="btn btn-ms-primary">Prendre RDV</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-box">
+                        <div class="icon">⚡</div>
+                        <h5>Intervention Rapide</h5>
+                        <p>Intervention dans les 24h sur tout le territoire marocain</p>
+                        <a href="/contact" class="btn btn-ms-primary">Appeler</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="service-box">
+                        <div class="icon">🏪</div>
+                        <h5>Pieces de Rechange</h5>
+                        <p>Pieces d'origine Linde et Still disponibles en stock</p>
+                        <a href="/contact" class="btn btn-ms-primary">Commander</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="/contact" class="btn btn-ms-primary btn-lg">Contacter le SAV</a>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE CONTACT
+═══════════════════════════════════════════ -->
+<template id="template_contact" name="Contact MS Invest">
+    <t t-call="website.layout">
+        <div class="container mt-5 mb-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>Contactez-nous</h1>
+                    <p class="text-muted">Remplissez le formulaire et nous vous repondrons dans les 24h</p>
+                    <div class="contact-form mt-4">
+                        <form action="/contact" method="POST">
+                            <input type="hidden" name="csrf_token"
+                                   t-attf-value="#{request.csrf_token()}"/>
+                            <div class="mb-3">
+                                <label class="form-label">Nom / Societe</label>
+                                <input type="text" name="nom" class="form-control" required="1"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" required="1"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Telephone</label>
+                                <input type="text" name="telephone" class="form-control"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sujet</label>
+                                <select name="sujet" class="form-control">
+                                    <option value="achat">Achat chariot</option>
+                                    <option value="location">Location</option>
+                                    <option value="sav">SAV / Reparation</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea name="message" class="form-control" rows="5" required="1"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-ms-primary w-100">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-5">
+                    <h4>Nos coordonnees</h4>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2">55, Lot Soufiane, Sidi Maarouf, Casablanca</li>
+                        <li class="mb-2">0522 011 011</li>
+                        <li class="mb-2">0663 233 573</li>
+                        <li class="mb-2">Msinvest@stillmaroc.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════
+     PAGE MERCI
+═══════════════════════════════════════════ -->
+<template id="template_merci" name="Merci MS Invest">
+    <t t-call="website.layout">
+        <div class="container mt-5 text-center">
+            <div class="py-5">
+                <h1>Merci <t t-esc="nom"/> !</h1>
+                <p class="lead">Votre message a bien ete envoye.</p>
+                <p>Notre equipe vous contactera dans les <strong>24 heures</strong>.</p>
+                <a href="/" class="btn btn-ms-primary btn-lg mt-3">Retour a l'accueil</a>
+            </div>
+        </div>
+    </t>
+</template>
+
+</odoo>

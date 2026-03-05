@@ -1,0 +1,70 @@
+<odoo>
+    <record id="view_sav_form" model="ir.ui.view">
+        <field name="name">ms.sav.form</field>
+        <field name="model">ms.sav</field>
+        <field name="arch" type="xml">
+            <form string="Intervention SAV">
+                <header>
+                    <button name="action_terminer" string="Terminer"
+                            type="object" class="btn-success"
+                            invisible="statut == 'termine'"/>
+                    <field name="statut" widget="statusbar"
+                           statusbar_visible="ouvert,en_cours,termine"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="client_id"/>
+                            <field name="chariot_id"/>
+                            <field name="type_intervention"/>
+                            <field name="technicien"/>
+                        </group>
+                        <group>
+                            <field name="date_intervention"/>
+                            <field name="cout"/>
+                            <field name="statut"/>
+                        </group>
+                    </group>
+                    <group string="Description du problème">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group string="Travaux effectués">
+                        <field name="travaux" nolabel="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sav_tree" model="ir.ui.view">
+        <field name="name">ms.sav.tree</field>
+        <field name="model">ms.sav</field>
+        <field name="arch" type="xml">
+            <tree string="SAV"
+                  decoration-success="statut == 'termine'"
+                  decoration-warning="statut == 'en_cours'"
+                  decoration-info="statut == 'ouvert'">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="chariot_id"/>
+                <field name="date_intervention"/>
+                <field name="type_intervention"/>
+                <field name="technicien"/>
+                <field name="cout"/>
+                <field name="statut"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_sav" model="ir.actions.act_window">
+        <field name="name">SAV</field>
+        <field name="res_model">ms.sav</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,87 @@
+<odoo>
+    <record id="view_client_form" model="ir.ui.view">
+        <field name="name">ms.client.form</field>
+        <field name="model">ms.client</field>
+        <field name="arch" type="xml">
+            <form string="Client">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom / Société"/></h1>
+                    </div>
+                    <group>
+                        <group string="Coordonnées">
+                            <field name="type_client"/>
+                            <field name="telephone"/>
+                            <field name="email"/>
+                            <field name="ville"/>
+                            <field name="adresse"/>
+                        </group>
+                        <group string="Statistiques">
+                            <field name="nb_devis"/>
+                            <field name="nb_locations"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Devis">
+                            <field name="devis_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="chariot_id"/>
+                                    <field name="date_demande"/>
+                                    <field name="type_demande"/>
+                                    <field name="statut"/>
+                                    <field name="montant"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Locations">
+                            <field name="location_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="chariot_id"/>
+                                    <field name="date_debut"/>
+                                    <field name="date_fin"/>
+                                    <field name="montant_total"/>
+                                    <field name="statut"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="SAV">
+                            <field name="sav_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="chariot_id"/>
+                                    <field name="date_intervention"/>
+                                    <field name="type_intervention"/>
+                                    <field name="statut"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_client_tree" model="ir.ui.view">
+        <field name="name">ms.client.tree</field>
+        <field name="model">ms.client</field>
+        <field name="arch" type="xml">
+            <tree string="Clients">
+                <field name="name"/>
+                <field name="type_client"/>
+                <field name="telephone"/>
+                <field name="email"/>
+                <field name="ville"/>
+                <field name="nb_devis"/>
+                <field name="nb_locations"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_client" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">ms.client</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

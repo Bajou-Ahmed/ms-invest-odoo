@@ -1,0 +1,36 @@
+<odoo>
+    <menuitem id="menu_ms_root"
+              name="MS Invest"
+              sequence="10"
+              web_icon="ms_invest,static/src/img/icon.png"/>
+
+    <menuitem id="menu_parc"
+              name="Parc Chariots"
+              parent="menu_ms_root"
+              action="action_chariot"
+              sequence="1"/>
+
+    <menuitem id="menu_clients"
+              name="Clients"
+              parent="menu_ms_root"
+              action="action_client"
+              sequence="2"/>
+
+    <menuitem id="menu_devis"
+              name="Devis"
+              parent="menu_ms_root"
+              action="action_devis"
+              sequence="3"/>
+
+    <menuitem id="menu_location"
+              name="Locations"
+              parent="menu_ms_root"
+              action="action_location"
+              sequence="4"/>
+
+    <menuitem id="menu_sav"
+              name="SAV"
+              parent="menu_ms_root"
+              action="action_sav"
+              sequence="5"/>
+</odoo>

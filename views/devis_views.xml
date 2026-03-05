@@ -1,0 +1,73 @@
+<odoo>
+    <record id="view_devis_form" model="ir.ui.view">
+        <field name="name">ms.devis.form</field>
+        <field name="model">ms.devis</field>
+        <field name="arch" type="xml">
+            <form string="Devis">
+                <header>
+                    <button name="action_en_cours" string="En cours"
+                            type="object" class="btn-secondary"
+                            invisible="statut != 'nouveau'"/>
+                    <button name="action_envoyer" string="Envoyer"
+                            type="object" class="btn-primary"
+                            invisible="statut != 'en_cours'"/>
+                    <button name="action_accepter" string="Accepter"
+                            type="object" class="btn-success"
+                            invisible="statut != 'envoye'"/>
+                    <button name="action_refuser" string="Refuser"
+                            type="object" class="btn-danger"
+                            invisible="statut != 'envoye'"/>
+                    <field name="statut" widget="statusbar"
+                           statusbar_visible="nouveau,en_cours,envoye,accepte"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="client_id"/>
+                            <field name="chariot_id"/>
+                            <field name="type_demande"/>
+                        </group>
+                        <group>
+                            <field name="date_demande"/>
+                            <field name="montant"/>
+                        </group>
+                    </group>
+                    <group string="Message du client">
+                        <field name="message" nolabel="1"/>
+                    </group>
+                    <group string="Notes internes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_devis_tree" model="ir.ui.view">
+        <field name="name">ms.devis.tree</field>
+        <field name="model">ms.devis</field>
+        <field name="arch" type="xml">
+            <tree string="Devis"
+                  decoration-success="statut == 'accepte'"
+                  decoration-danger="statut == 'refuse'"
+                  decoration-info="statut == 'nouveau'">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="chariot_id"/>
+                <field name="date_demande"/>
+                <field name="type_demande"/>
+                <field name="montant"/>
+                <field name="statut"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_devis" model="ir.actions.act_window">
+        <field name="name">Devis</field>
+        <field name="res_model">ms.devis</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
